@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QA Bank</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section id="login-view" class="auth-layout" aria-labelledby="login-heading">
+        <div class="brand-panel">
+          <p class="eyebrow">Quality Gate Bank</p>
+          <h1 id="login-heading">QA Bank</h1>
+          <p class="lede">A local demo workflow for deterministic quality engineering checks.</p>
+        </div>
+
+        <form id="login-form" class="panel" data-testid="login-form" novalidate>
+          <h2>Sign in</h2>
+          <div id="login-alert" class="alert alert-error" role="alert" hidden></div>
+
+          <label for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            data-testid="login-username"
+            autocomplete="username"
+            value="test.user"
+          />
+
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            data-testid="login-password"
+            autocomplete="current-password"
+            type="password"
+            value="Password123!"
+          />
+
+          <button type="submit" data-testid="login-submit">Sign in</button>
+        </form>
+      </section>
+
+      <section id="dashboard-view" class="dashboard" aria-labelledby="dashboard-heading" hidden>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Quality Gate Bank</p>
+            <h1 id="dashboard-heading">Dashboard</h1>
+          </div>
+          <button id="logout-button" class="secondary" type="button" data-testid="logout-button">
+            Sign out
+          </button>
+        </header>
+
+        <section class="account-grid" aria-label="Account summary">
+          <article class="panel metric-card">
+            <p class="metric-label">Account owner</p>
+            <p class="metric-value" data-testid="account-owner">-</p>
+          </article>
+          <article class="panel metric-card">
+            <p class="metric-label">Account number</p>
+            <p class="metric-value" data-testid="account-number">-</p>
+          </article>
+          <article class="panel metric-card balance-card">
+            <p class="metric-label">Available balance</p>
+            <p class="metric-value" data-testid="account-balance">-</p>
+          </article>
+        </section>
+
+        <div class="workspace-grid">
+          <form id="transfer-form" class="panel" data-testid="transfer-form" novalidate>
+            <h2>New transfer</h2>
+            <div id="transfer-alert" class="alert" role="alert" hidden></div>
+
+            <label for="recipient-account">Recipient account number</label>
+            <input
+              id="recipient-account"
+              name="recipientAccountNo"
+              data-testid="transfer-recipient-account"
+              inputmode="text"
+              placeholder="QA-ACC-2002"
+            />
+
+            <label for="amount">Amount</label>
+            <input
+              id="amount"
+              name="amount"
+              data-testid="transfer-amount"
+              inputmode="decimal"
+              type="number"
+              step="0.01"
+              placeholder="250"
+            />
+
+            <label for="description">Description</label>
+            <textarea
+              id="description"
+              name="description"
+              data-testid="transfer-description"
+              rows="3"
+              placeholder="Rent payment"
+            ></textarea>
+
+            <button type="submit" data-testid="submit-transfer">Send transfer</button>
+          </form>
+
+          <section class="panel transactions-panel" aria-labelledby="transactions-heading">
+            <div class="section-heading">
+              <h2 id="transactions-heading">Transactions</h2>
+              <span data-testid="transaction-count">0</span>
+            </div>
+            <ul
+              id="transactions-list"
+              class="transactions-list"
+              data-testid="transactions-list"
+            ></ul>
+          </section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

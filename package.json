@@ -1,0 +1,57 @@
+{
+  "name": "playwright-quality-gates-lab",
+  "version": "1.0.0",
+  "description": "Portfolio-grade Playwright + TypeScript quality gates lab for a local QA Bank demo app.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build:client": "esbuild src/app/client/app.ts --bundle --format=iife --target=es2020 --outfile=src/app/public/app.js",
+    "install:browsers": "playwright install chromium",
+    "install:browsers:ci": "playwright install --with-deps chromium",
+    "dev": "npm run build:client && tsx watch src/server/server.ts",
+    "serve:app": "tsx src/server/server.ts",
+    "start:app": "npm run build:client && npm run serve:app",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build:client && playwright test --project=chromium",
+    "test:ui": "npm run build:client && playwright test tests/ui --project=chromium",
+    "test:api": "playwright test tests/api --project=chromium",
+    "test:a11y": "npm run build:client && playwright test tests/a11y --project=chromium",
+    "test:perf": "npm run build:client && playwright test tests/performance --project=chromium",
+    "test:all": "npm run typecheck && npm run lint && npm run test",
+    "test:cross-browser": "npm run build:client && playwright test --project=chromium --project=firefox --project=webkit",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "sdet",
+    "quality-engineering",
+    "quality-gates",
+    "accessibility",
+    "api-testing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.11.3",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.59.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.6.0",
+    "esbuild": "^0.27.1",
+    "eslint": "^10.3.0",
+    "prettier": "^3.8.3",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.59.2"
+  }
+}
