@@ -4,29 +4,15 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6)](https://www.typescriptlang.org/)
 [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI-2088ff)](https://github.com/features/actions)
 [![Accessibility Smoke](https://img.shields.io/badge/a11y-Smoke%20Checks-007c72)](https://www.deque.com/axe/)
-[![API Tests](https://img.shields.io/badge/API-Contract%20Checks-b42318)](#quality-gate-overview)
+[![API Tests](https://img.shields.io/badge/API-Validation%20Tests-b42318)](#quality-gate-overview)
 
 **Playwright Quality Gates Lab** is a portfolio-grade SDET project built around a local demo banking app named **QA Bank**.
 
 This is a portfolio lab designed to demonstrate quality engineering practices in a controlled demo application. It does not claim production-grade banking security, full WCAG compliance, or complete performance/load testing.
 
-## Recommended GitHub Metadata
-
-Description:
-
-```text
-Portfolio-grade Playwright + TypeScript QA lab with UI, API, accessibility, performance smoke tests and CI quality gates.
-```
-
-Topics:
-
-```text
-playwright, typescript, test-automation, qa-automation, sdet, quality-engineering, api-testing, accessibility-testing, performance-testing, github-actions
-```
-
 ## Why I Built This
 
-Modern SDET work is not just clicking buttons in a browser. A strong quality engineer designs release confidence across several layers: API contracts, UI journeys, deterministic fixtures, test data, accessibility smoke checks, performance signals, CI quality gates, and useful debugging artifacts.
+Modern SDET work is not just clicking buttons in a browser. A strong quality engineer designs release confidence across several layers: API validation, UI journeys, deterministic fixtures, test data, accessibility smoke checks, performance signals, CI quality gates, and useful debugging artifacts.
 
 QA Bank gives those practices a realistic finance-flavored workflow without using real company names, real banking data, real credentials, or private information.
 
@@ -61,7 +47,7 @@ QA Bank has a small Express server with deterministic in-memory data. The API pr
 
 The test suite is organized by quality layer:
 
-- `tests/api` validates service contracts and business rules.
+- `tests/api` validates API behavior and business rules.
 - `tests/ui` validates critical browser workflows.
 - `tests/a11y` runs accessibility smoke scans.
 - `tests/performance` checks clean dashboard readiness.
@@ -79,22 +65,26 @@ Playwright is configured for HTML, list, JSON, and JUnit reporting. Traces are c
 
 | Gate                | Command             | Purpose                                                                                | Artifact / Output                                       |
 | ------------------- | ------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Typecheck           | `npm run typecheck` | Catch TypeScript contract and compile-time issues.                                     | Terminal output                                         |
+| Typecheck           | `npm run typecheck` | Catch TypeScript compile-time issues early.                                            | Terminal output                                         |
 | Lint                | `npm run lint`      | Enforce maintainable TypeScript style.                                                 | Terminal output                                         |
-| API tests           | `npm run test:api`  | Validate API contracts, auth protection, validation errors, and business side effects. | Playwright report, JSON, JUnit                          |
+| API tests           | `npm run test:api`  | Validate API behavior, auth protection, validation errors, and business side effects.  | Playwright report, JSON, JUnit                          |
 | UI tests            | `npm run test:ui`   | Validate login, dashboard, transfer, and visible validation flows.                     | Playwright report, traces/videos/screenshots on failure |
 | Accessibility smoke | `npm run test:a11y` | Fail serious or critical axe violations on key pages.                                  | Playwright report with axe assertion details            |
 | Performance smoke   | `npm run test:perf` | Check dashboard readiness, console errors, and important failed requests.              | Playwright report                                       |
 | Full CI gate        | `npm run test:all`  | Run typecheck, lint, client build, and full Chromium Playwright suite.                 | HTML report and `test-results` artifacts                |
+
+## Prerequisites
+
+- Node.js 20.19+ or 22+
+- npm
+- Git
 
 ## How To Run Locally
 
 ```bash
 npm install
 npm run install:browsers
-npm run typecheck
-npm run lint
-npm run test
+npm run test:all
 ```
 
 `npm run install:browsers` installs the Chromium browser used by the default Playwright gate. CI uses `npm run install:browsers:ci` so browser system dependencies are installed on a clean GitHub runner.
@@ -258,7 +248,7 @@ playwright-quality-gates-lab/
 - Add a nightly cross-browser workflow for Firefox and WebKit.
 - Add Lighthouse CI after tuning stable score thresholds.
 - Add visual regression snapshots for key screens.
-- Add contract schema validation with a library such as Zod.
+- Add explicit schema validation with a library such as Zod.
 - Add mutation testing or coverage reporting for server-side validation.
 - Add GitHub Pages publishing for Playwright reports.
 
